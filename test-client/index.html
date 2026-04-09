@@ -32,7 +32,8 @@
     </div>
 
     <script>
-        const socket = io('http://localhost:5000');
+        // Automatic connection to the current host (works for localhost and Render!)
+        const socket = io();
         const statusDiv = document.getElementById('status');
         const messagesUl = document.getElementById('messages');
         const usernameInput = document.getElementById('usernameInput');

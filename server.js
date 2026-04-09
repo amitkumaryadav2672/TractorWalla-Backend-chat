@@ -44,6 +44,8 @@ const swaggerOptions = {
   apis: ['./routes/*.js'],
 };
 
+const path = require('path');
+
 // Trust Proxy for Render/Heroku
 app.set('trust proxy', 1);
 
@@ -51,10 +53,8 @@ app.set('trust proxy', 1);
 app.use(cors());
 app.use(express.json());
 
-// Root Route (Roadmap Step 2)
-app.get('/', (req, res) => {
-  res.send('Chat API is running 🚀');
-});
+// 🔥 New: Serve Static Files (The Chat UI)
+app.use(express.static(path.join(__dirname, 'test-client')));
 
 // Swagger Setup (Must be before main routes)
 const specs = swaggerJsdoc(swaggerOptions);
@@ -80,6 +80,11 @@ const messageRoutes = require('./routes/messageRoutes')(io);
 
 app.use('/users', userRoutes);
 app.use('/messages', messageRoutes);
+
+// Root Route - Loads the Chat UI (index.html)
+app.get('*', (req, res) => {
+  res.sendFile(path.join(__dirname, 'test-client', 'index.html'));
+});
 
 // 🔥 Pro Feature: Store online users
 const onlineUsers = new Map();
