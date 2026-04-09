@@ -44,6 +44,19 @@ const swaggerOptions = {
   apis: ['./routes/*.js'],
 };
 
+// Trust Proxy for Render/Heroku
+app.set('trust proxy', 1);
+
+// Standard Middlewares
+app.use(cors());
+app.use(express.json());
+
+// Root Route (Roadmap Step 2)
+app.get('/', (req, res) => {
+  res.send('Chat API is running 🚀');
+});
+
+// Swagger Setup (Must be before main routes)
 const specs = swaggerJsdoc(swaggerOptions);
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, {
   customSiteTitle: "Chat App",
@@ -55,7 +68,7 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(specs, {
       color: white; 
       font-size: 1.8em; 
       font-weight: bold; 
-      margin-right: auto;
+      margin-right: auto; 
       padding: 10px 0;
     }
   `
